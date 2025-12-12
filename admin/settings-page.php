@@ -3,8 +3,8 @@ if (!defined('ABSPATH')) exit;
 
 add_action('admin_menu', function () {
     add_menu_page(
-        'Begravningsprodukter',
-        'Begravningsprodukter',
+        'Plannera begravning',
+        'Plannera begravning',
         'manage_options',
         'my-react-products',
         'my_react_render_products_page',
@@ -57,11 +57,26 @@ function my_react_render_products_page()
         <form method="post" action="options.php">
             <?php settings_fields('my_react_products'); ?>
 
-            <h2>Kistor</h2>
-            <?php my_react_repeater('my_react_coffins', $coffins); ?>
 
-            <h2>Urnor</h2>
-            <?php my_react_repeater('my_react_urns', $urns); ?>
+            <div class="mrp-category">
+                <div class="mrp-category-header" tabindex="0" aria-expanded="false">
+                    Kistor
+                    <span class="mrp-accordion-arrow"></span>
+                </div>
+                <div class="mrp-category-content" style="display:none;">
+                    <?php my_react_repeater('my_react_coffins', $coffins); ?>
+                </div>
+            </div>
+
+            <div class="mrp-category">
+                <div class="mrp-category-header" tabindex="0" aria-expanded="false">
+                    Urnor
+                    <span class="mrp-accordion-arrow"></span>
+                </div>
+                <div class="mrp-category-content" style="display:none;">
+                    <?php my_react_repeater('my_react_urns', $urns); ?>
+                </div>
+            </div>
 
             <?php submit_button(); ?>
         </form>
@@ -73,9 +88,7 @@ function my_react_repeater(string $option_name, array $items): void
 {
     $list_id = $option_name . '_list';
 ?>
-    <div class="mrp-head">
-        <span>Namn</span><span>Pris</span><span>Beskrivning</span><span>Bild-URL</span><span></span>
-    </div>
+
     <div id="<?php echo esc_attr($list_id); ?>" data-template="<?php echo esc_attr(my_react_row_template($option_name)); ?>">
         <?php foreach ($items as $index => $item): ?>
             <?php echo my_react_row_html($option_name, $index, $item); ?>
@@ -104,25 +117,49 @@ function my_react_row_html(string $option_name, $index, array $item): string
     $input_id = esc_attr($option_name . '_' . $index . '_image');
 
     ob_start(); ?>
-    <div class="mrp-row">
-        <input name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][name]" value="<?php echo $name; ?>" placeholder="Namn" />
-        <input name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][price]" value="<?php echo $price; ?>" placeholder="Pris (nummer)" />
-        <input name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][description]" value="<?php echo $desc; ?>" placeholder="Beskrivning" />
-        <div class="mrp-img-wrap">
-            <input type="hidden" id="<?php echo $input_id; ?>" name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][imageUrl]" value="<?php echo $img; ?>" />
-            <div class="mrp-img-preview" data-preview="<?php echo $input_id; ?>">
+    <?php $is_template = ($index === '__INDEX__'); ?>
+    <div class="mrp-product">
+        <div class="mrp-product-header" tabindex="0" aria-expanded="<?php echo $is_template ? 'true' : 'false'; ?>">
+            <span class="mrp-product-title"><?php echo esc_html($name); ?></span>
+            <span class="mrp-product-price"><?php echo esc_html($price . ' kr'); ?></span>
+            <span class="mrp-product-thumb">
                 <?php if ($img): ?>
-                    <img src="<?php echo $img; ?>" alt="Bild" />
-                <?php else: ?>
-                    <div class="mrp-img-placeholder">Ingen bild vald</div>
+                    <img src="<?php echo $img; ?>" alt="" />
                 <?php endif; ?>
-            </div>
-            <div class="mrp-img-actions">
-                <a href="#" class="button button-secondary mrp-media" data-target="<?php echo $input_id; ?>">Välj bild</a>
-                <a href="#" class="button button-secondary mrp-media-clear" data-target="<?php echo $input_id; ?>">Rensa</a>
+            </span>
+            <span class="mrp-accordion-arrow"></span>
+        </div>
+        <div class="mrp-product-content" style="display:<?php echo $is_template ? 'block' : 'none'; ?>;">
+            <div class="mrp-row">
+                <label>
+                    Namn
+                    <input name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][name]" value="<?php echo $name; ?>" placeholder="Namn" />
+                </label>
+                <label>
+                    Pris (nummer)
+                    <input name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][price]" value="<?php echo $price; ?>" placeholder="Pris (nummer)" />
+                </label>
+                <label>
+                    Beskrivning
+                    <input name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][description]" value="<?php echo $desc; ?>" placeholder="Beskrivning" />
+                </label>
+                <div class="mrp-img-wrap">
+                    <input type="hidden" id="<?php echo $input_id; ?>" name="<?php echo esc_attr($option_name); ?>[<?php echo esc_attr($index); ?>][imageUrl]" value="<?php echo $img; ?>" />
+                    <div class="mrp-img-preview" data-preview="<?php echo $input_id; ?>">
+                        <?php if ($img): ?>
+                            <img src="<?php echo $img; ?>" alt="Bild" />
+                        <?php else: ?>
+                            <div class="mrp-img-placeholder">Ingen bild vald</div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="mrp-img-actions">
+                        <a href="#" class="button button-secondary mrp-media" data-target="<?php echo $input_id; ?>">Välj bild</a>
+                        <a href="#" class="button button-secondary mrp-media-clear" data-target="<?php echo $input_id; ?>">Rensa</a>
+                    </div>
+                </div>
+                <a href="#" class="remove-row remove">Ta bort</a>
             </div>
         </div>
-        <a href="#" class="remove-row remove">Ta bort</a>
     </div>
 <?php
     return trim(preg_replace('/\s+/', ' ', ob_get_clean()));

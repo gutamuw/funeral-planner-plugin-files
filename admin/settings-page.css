@@ -1,3 +1,91 @@
+/* --- Accordion UI för kategori och produkt --- */
+.mrp-category {
+  border: 1px solid #e2e4e7;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  background: #f9f9fa;
+}
+.mrp-category-header {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  border-radius: 8px 8px 0 0;
+  background: #f1f2f4;
+  transition: background 0.2s;
+}
+.mrp-category-header:hover,
+.mrp-category-header:focus {
+  background: #e6e8ea;
+}
+.mrp-category-content {
+  padding: 12px 18px 18px 18px;
+  background: #fff;
+  border-radius: 0 0 8px 8px;
+}
+
+.mrp-product {
+  margin-bottom: 10px;
+  border: 1px solid #e2e4e7;
+  border-radius: 6px;
+  background: #fcfcfd;
+}
+.mrp-product-header {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px 6px 0 0;
+  background: #f6f7f9;
+  user-select: none;
+  transition: background 0.2s;
+}
+.mrp-product-header:hover,
+.mrp-product-header:focus {
+  background: #eceef0;
+}
+.mrp-product-title {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+.mrp-product-price {
+  color: #4c4c4c;
+  font-size: 15px;
+  margin-right: 10px;
+}
+.mrp-product-thumb img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+.mrp-accordion-arrow {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  transition: transform 0.2s;
+  background: url('data:image/svg+xml;utf8,<svg fill="none" stroke="gray" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9"/></svg>')
+    center/contain no-repeat;
+}
+.mrp-category-header[aria-expanded="true"] .mrp-accordion-arrow,
+.mrp-product-header[aria-expanded="true"] .mrp-accordion-arrow {
+  transform: rotate(180deg);
+}
+.mrp-product-content {
+  display: none;
+  padding: 14px 12px 12px 12px;
+  background: #fff;
+  border-radius: 0 0 6px 6px;
+}
+.mrp-product-header[aria-expanded="true"] + .mrp-product-content {
+  display: block;
+}
 .mrp-head {
   font-weight: 600;
   display: grid;
@@ -24,6 +112,15 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
+.mrp-row label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: #23282d;
+  font-size: 14px;
+  gap: 4px;
+}
+
 .mrp-row input {
   width: 100%;
   height: 36px;
@@ -31,6 +128,7 @@
   border: 1px solid #c3c4c7;
   border-radius: 6px;
   box-sizing: border-box;
+  font-weight: 400;
 }
 
 .mrp-row input:focus {

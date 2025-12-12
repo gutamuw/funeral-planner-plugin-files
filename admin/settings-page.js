@@ -71,4 +71,60 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   bindMediaButtons(document);
+
+  // Accordion: Kategori
+  function bindCategoryAccordions(root = document) {
+    root.querySelectorAll(".mrp-category-header").forEach((header) => {
+      if (header.dataset.bound) return;
+      header.dataset.bound = "1";
+      header.addEventListener("click", () => {
+        const expanded = header.getAttribute("aria-expanded") === "true";
+        header.setAttribute("aria-expanded", !expanded);
+        const content = header.nextElementSibling;
+        if (content && content.classList.contains("mrp-category-content")) {
+          content.style.display = expanded ? "none" : "block";
+        }
+      });
+      header.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") header.click();
+      });
+    });
+  }
+
+  // Accordion: Produkt
+  function bindProductAccordions(root = document) {
+    root.querySelectorAll(".mrp-product-header").forEach((header) => {
+      if (header.dataset.bound) return;
+      header.dataset.bound = "1";
+      header.addEventListener("click", () => {
+        const expanded = header.getAttribute("aria-expanded") === "true";
+        header.setAttribute("aria-expanded", !expanded);
+        const content = header.nextElementSibling;
+        if (content && content.classList.contains("mrp-product-content")) {
+          content.style.display = expanded ? "none" : "block";
+        }
+      });
+      header.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") header.click();
+      });
+    });
+  }
+
+  // Kör på initial DOM
+  bindCategoryAccordions(document);
+  bindProductAccordions(document);
+
+  // När nya rader läggs till via Add Row eller kategori
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) {
+          bindCategoryAccordions(node);
+          bindProductAccordions(node);
+          bindMediaButtons(node);
+        }
+      });
+    });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
 });
