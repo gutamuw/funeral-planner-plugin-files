@@ -5,11 +5,16 @@ add_action('rest_api_init', function () {
     register_rest_route('planeringsverktyget/v1', '/products', [
         'methods'  => 'GET',
         'callback' => function () {
+            // TODO: Add all product types 
             $coffins = get_option('my_react_coffins', []);
             $urns    = get_option('my_react_urns', []);
+            $flowers = get_option('my_react_flowers', []);
+            $ceremony_cards = get_option('my_react_ceremony_cards', []);
             return rest_ensure_response([
                 'coffins' => array_values(array_map('my_react_sanitize_product', $coffins)),
                 'urns'    => array_values(array_map('my_react_sanitize_product', $urns)),
+                'flowers' => array_values(array_map('my_react_sanitize_product', $flowers)),
+                'ceremonyCards' => array_values(array_map('my_react_sanitize_product', $ceremony_cards)),
             ]);
         },
         'permission_callback' => '__return_true',

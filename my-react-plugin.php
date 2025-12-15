@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) exit;
 
 require_once plugin_dir_path(__FILE__) . 'admin/settings-page.php';
 require_once plugin_dir_path(__FILE__) . 'includes/rest-products.php';
+require_once plugin_dir_path(__FILE__) . 'includes/rest-form-submit.php';
 
 // Shortcode som mountar React - kortkoden blir = [my_react_app] 
 add_shortcode('my_react_app', function () {
