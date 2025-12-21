@@ -34,6 +34,11 @@ add_action('admin_init', function () {
         'type'              => 'array',
         'sanitize_callback' => 'my_react_sanitize_products',
     ]);
+    register_setting('my_react_products', 'my_react_death_notice', [
+        'default'           => [],
+        'type'              => 'array',
+        'sanitize_callback' => 'my_react_sanitize_products',
+    ]);
 });
 
 // Enqueue admin CSS/JS only on this page
@@ -64,6 +69,7 @@ function my_react_render_products_page()
     $urns    = my_react_get_option_array('my_react_urns');
     $flowers = my_react_get_option_array('my_react_flowers');
     $ceremony_cards = my_react_get_option_array('my_react_ceremony_cards');
+    $death_notice = my_react_get_option_array('my_react_death_notice');
 ?>
     <div class="wrap">
         <h1>Produkter</h1>
@@ -108,6 +114,16 @@ function my_react_render_products_page()
                 </div>
                 <div class="mrp-category-content" style="display:none;">
                     <?php my_react_repeater('my_react_ceremony_cards', $ceremony_cards); ?>
+                </div>
+            </div>
+
+            <div class="mrp-category">
+                <div class="mrp-category-header" tabindex="0" aria-expanded="false">
+                    Dödsannons
+                    <span class="mrp-accordion-arrow"></span>
+                </div>
+                <div class="mrp-category-content" style="display:none;">
+                    <?php my_react_repeater('my_react_death_notice', $death_notice); ?>
                 </div>
             </div>
 

@@ -10,11 +10,13 @@ add_action('rest_api_init', function () {
             $urns    = get_option('my_react_urns', []);
             $flowers = get_option('my_react_flowers', []);
             $ceremony_cards = get_option('my_react_ceremony_cards', []);
+            $death_notice = get_option('my_react_death_notice', []);
             return rest_ensure_response([
                 'coffins' => array_values(array_map('my_react_sanitize_product', $coffins)),
                 'urns'    => array_values(array_map('my_react_sanitize_product', $urns)),
                 'flowers' => array_values(array_map('my_react_sanitize_product', $flowers)),
                 'ceremonyCards' => array_values(array_map('my_react_sanitize_product', $ceremony_cards)),
+                'deathNotices' => array_values(array_map('my_react_sanitize_product', $death_notice)),
             ]);
         },
         'permission_callback' => '__return_true',
